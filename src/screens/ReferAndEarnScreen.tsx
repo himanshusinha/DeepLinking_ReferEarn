@@ -15,12 +15,12 @@ import styles from '../styles/ReferAndEarn.Styles';
 const ReferAndEarn: FC = () => {
   const inviteCode = 'PNT12345';
 
-  const shareLink = `https://pntstore.in/refer/RegisterScreen/${inviteCode}`;
+  const shareLink = `https://refer-web-six.vercel.app/refer/${inviteCode}`;
 
   const handleInvite = async (): Promise<void> => {
     try {
       await Share.share({
-        message: shareLink,
+        message: `Join using my referral code 👇\n${shareLink}`,
       });
     } catch (error) {
       console.error('Error sharing invite link:', error);
@@ -50,12 +50,7 @@ const ReferAndEarn: FC = () => {
 
       <TouchableOpacity style={styles.inviteButton} onPress={handleInvite}>
         <Text style={styles.inviteButtonText}>Invite Now</Text>
-        <SendHorizonal
-          size={20}
-          stroke="#fff"
-          strokeWidth={2}
-          style={{ marginLeft: 5 }}
-        />
+        <SendHorizonal size={20} style={{ marginLeft: 6 }} />
       </TouchableOpacity>
     </LinearGradient>
   );

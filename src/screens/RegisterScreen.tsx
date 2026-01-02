@@ -12,25 +12,24 @@ import {
 import LinearGradient from 'react-native-linear-gradient';
 import { RootStackParamList } from '../../types';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import styles from '../styles/register.styles';
+import styles from '../styles/Register.Styles';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RegisterScreen'>;
 
 const RegisterScreen: React.FC<Props> = ({ route }) => {
-  const { inviteCode: routeInviteCode } = route.params || {};
-
-  const [name, setName] = useState<string>('');
-  const [email, setEmail] = useState<string>('');
-  const [password, setPassword] = useState<string>('');
-  const [inviteCode, setInviteCode] = useState<string>(routeInviteCode || '');
-
-  const validInviteCodes: string[] = ['PNT12345'];
+  const routeInviteCode = route.params?.inviteCode ?? '';
+  console.log(routeInviteCode);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [inviteCode, setInviteCode] = useState(routeInviteCode);
+  const validInviteCodes = ['PNT12345'];
 
   useEffect(() => {
     if (!inviteCode) return;
 
     if (validInviteCodes.includes(inviteCode)) {
-      ToastAndroid.show('You are eligible for $50 reward!', ToastAndroid.LONG);
+      ToastAndroid.show('🎉 Referral applied! You get ₹50', ToastAndroid.LONG);
     } else {
       ToastAndroid.show(
         `Invalid referral code: ${inviteCode}`,
@@ -40,23 +39,15 @@ const RegisterScreen: React.FC<Props> = ({ route }) => {
   }, [inviteCode]);
 
   const handleRegister = (): void => {
-    if (validInviteCodes.includes(inviteCode)) {
-      ToastAndroid.show('You are eligible for $50 reward!', ToastAndroid.LONG);
-    }
-
     Alert.alert(
-      'Registering with:',
+      'Registering user',
       JSON.stringify({ name, email, password, inviteCode }, null, 2),
     );
   };
 
   return (
     <LinearGradient colors={['#6a11cb', '#2575fc']} style={styles.container}>
-      <StatusBar
-        translucent
-        backgroundColor="transparent"
-        barStyle="light-content"
-      />
+      <StatusBar translucent backgroundColor="transparent" />
 
       <View style={styles.titleBox}>
         <Text style={styles.title}>SIGN UP</Text>

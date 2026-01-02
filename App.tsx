@@ -1,20 +1,29 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
 import ReferAndEarn from './src/screens/ReferAndEarnScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
 import { RootStackParamList } from './types';
+import { navigationRef } from './src/navigationRef';
+
+/* ---------------- STACK ---------------- */
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
+/* ---------------- LINKING CONFIG ---------------- */
+
 const linking = {
-  prefixes: ['https://pntstore.in/refer'],
+  prefixes: ['https://refer-web-six.vercel.app'],
   config: {
     screens: {
-      RegisterScreen: 'RegisterScreen/:inviteCode',
+      ReferAndEarn: '',
+      RegisterScreen: 'refer/:inviteCode',
     },
   },
 };
+
+/* ---------------- ROOT STACK ---------------- */
 
 function RootStack() {
   return (
@@ -28,9 +37,11 @@ function RootStack() {
   );
 }
 
+/* ---------------- APP ---------------- */
+
 export default function App() {
   return (
-    <NavigationContainer linking={linking}>
+    <NavigationContainer ref={navigationRef} linking={linking}>
       <RootStack />
     </NavigationContainer>
   );
